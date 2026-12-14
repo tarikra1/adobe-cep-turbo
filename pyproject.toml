@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "adobe-cep-turbo"
-version = "0.1.0"
+version = "0.2.0"
 description = 'Sub-200ms atomic CEP ExtendScript dispatcher, Dynamic-Link headless crash guard, non-blocking FFmpeg UI-event detector, and batch media pre-compute CLI for After Effects & Premiere Pro.'
 readme = "README.md"
 license = {text = "MIT"}
