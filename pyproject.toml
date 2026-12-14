@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adobe-cep-turbo"
+version = "0.1.0"
+description = 'Sub-200ms atomic CEP ExtendScript dispatcher, Dynamic-Link headless crash guard, non-blocking FFmpeg UI-event detector, and batch media pre-compute CLI for After Effects & Premiere Pro.'
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Tarik", email = "209460571+tarikra1@users.noreply.github.com"}
+]
+keywords = ["open-source", "python", "cli", "ai-agents", "multilingual", "media-engineering"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "ruff>=0.4"]
+gpu = ["faster-whisper>=1.0.3", "pillow>=10.0"]
+
+[project.scripts]
+adobe-turbo = "adobe_cep_turbo.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/tarikra1/adobe-cep-turbo"
+Repository = "https://github.com/tarikra1/adobe-cep-turbo"
+Issues = "https://github.com/tarikra1/adobe-cep-turbo/issues"
+Changelog = "https://github.com/tarikra1/adobe-cep-turbo/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
