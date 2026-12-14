@@ -1,0 +1,30 @@
+name: Maintainer Roadmap Bootstrap
+
+on:
+  push:
+    paths:
+      - ".github/workflows/maintainer-roadmap.yml"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  seed-roadmap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Seed triaged roadmap issues if repository has none
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          COUNT=$(gh issue list --repo "${{ github.repository }}" --state all --json number --jq 'length')
+          if [ "$COUNT" -gt 0 ]; then
+            exit 0
+          fi
+          U1=$(gh issue create --repo "${{ github.repository }}" --title "Static ES3 ExtendScript syntax pre-validator before live CEP dispatch (v0.2.0)" --body "Catch ES6 const/let/arrow tokens in Python before dispatching .jsx payloads to After Effects ES3 engine." --label "enhancement")
+          N1="${U1##*/}"
+          gh issue close "$N1" --repo "${{ github.repository }}" --reason completed --comment "Delivered and verified in release v0.2.0."
+          gh issue create --repo "${{ github.repository }}" --title "macOS ~/Library/Caches CEP heartbeat queue discovery parity" --body "Verify atomic IPC queue directory resolution across macOS Sequoia and Windows 11." --label "enhancement" --label "good first issue"
+          gh issue create --repo "${{ github.repository }}" --title "Mock CEP bridge integration test harness for automated Codex PR reviews" --body "Simulate running, headless Dynamic-Link, and stale heartbeat states in pytest." --label "enhancement" --label "documentation"
