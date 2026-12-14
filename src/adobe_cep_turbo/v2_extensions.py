@@ -11,7 +11,7 @@ ES6_PATTERNS: list[tuple[str, re.Pattern[str], str]] = [
 ]
 
 
-def lint_extendscript_es3(jsx_source: str) -> list[dict[str, object]] :
+def lint_extendscript_es3(jsx_source: str) -> list[dict[str, object]]:
     violations: list[dict[str, object]] = []
     for line_no, line in enumerate(jsx_source.splitlines(), 1):
         stripped = line.strip()
